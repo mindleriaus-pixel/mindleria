@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindleria — Gənclərin innovasiya platforması</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#070b13;color:#e2e8f0;}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:0.5px solid rgba(59,130,246,0.12);position:sticky;top:0;background:#070b13;z-index:100;}
+.logo{font-size:20px;font-weight:600;color:#f1f5f9;letter-spacing:-0.5px;}
+.logo em{color:#3b82f6;font-style:normal;}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{color:#475569;font-size:14px;text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.nav-links a:hover{color:#e2e8f0;}
+.nav-cta{display:flex;gap:10px;}
+.btn-ghost{background:transparent;border:1px solid rgba(148,163,184,0.25);color:#94a3b8;padding:8px 18px;border-radius:8px;font-size:14px;cursor:pointer;}
+.btn-blue{background:#2563eb;border:none;color:#fff;padding:8px 20px;border-radius:8px;font-size:14px;cursor:pointer;}
+.btn-blue:hover{background:#1d4ed8;}
+
+/* HERO */
+.hero{padding:88px 48px 56px;text-align:center;}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,0.1);border:1px solid rgba(59,130,246,0.2);color:#60a5fa;font-size:12px;padding:5px 14px;border-radius:20px;margin-bottom:32px;}
+.hero h1{font-size:52px;font-weight:600;line-height:1.15;letter-spacing:-1.5px;color:#f8fafc;max-width:720px;margin:0 auto 20px;}
+.hero h1 em{color:#3b82f6;font-style:normal;}
+.hero-sub{color:#475569;font-size:16px;max-width:500px;margin:0 auto 40px;line-height:1.7;}
+.hero-actions{display:flex;gap:12px;justify-content:center;margin-bottom:60px;}
+.btn-main{background:#2563eb;color:#fff;border:none;padding:14px 30px;border-radius:10px;font-size:15px;cursor:pointer;}
+.btn-main:hover{background:#1d4ed8;}
+.btn-sec{background:transparent;border:1px solid rgba(148,163,184,0.2);color:#64748b;padding:14px 24px;border-radius:10px;font-size:15px;cursor:pointer;}
+.stats-row{display:flex;justify-content:center;gap:56px;padding:32px 0;border-top:1px solid rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.04);}
+.stat-n{font-size:30px;font-weight:600;color:#3b82f6;}
+.stat-l{font-size:12px;color:#334155;margin-top:4px;}
+
+/* SECTIONS */
+.sec{padding:72px 48px;}
+.sec-label{font-size:11px;letter-spacing:2px;color:#3b82f6;text-transform:uppercase;text-align:center;margin-bottom:12px;}
+.sec-h{font-size:34px;font-weight:600;text-align:center;color:#f1f5f9;margin-bottom:12px;letter-spacing:-0.5px;}
+.sec-p{font-size:15px;color:#475569;text-align:center;max-width:480px;margin:0 auto 52px;line-height:1.7;}
+
+/* SECTORS */
+.sectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+.sector-card{background:#0d1421;border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:28px 24px;cursor:pointer;transition:border-color 0.2s;}
+.sector-card:hover{border-color:rgba(59,130,246,0.3);}
+.sector-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px;}
+.ic-ai{background:rgba(139,92,246,0.12);color:#a78bfa;}
+.ic-mh{background:rgba(20,184,166,0.1);color:#5eead4;}
+.ic-ed{background:rgba(249,115,22,0.1);color:#fb923c;}
+.ic-gt{background:rgba(34,197,94,0.1);color:#86efac;}
+.ic-ft{background:rgba(59,130,246,0.1);color:#93c5fd;}
+.sector-name{font-size:16px;font-weight:600;color:#e2e8f0;margin-bottom:8px;}
+.sector-desc{font-size:13px;color:#475569;line-height:1.6;margin-bottom:16px;}
+.sector-count{font-size:12px;color:#334155;display:flex;align-items:center;gap:6px;}
+.sector-count span{color:#2563eb;}
+.sector-share-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:transparent;border:1px solid rgba(59,130,246,0.2);color:#60a5fa;padding:7px 14px;border-radius:7px;font-size:12px;cursor:pointer;}
+.sector-share-btn:hover{background:rgba(37,99,235,0.1);}
+
+/* PROJECTS */
+.proj-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;}
+.proj-header-left .sec-label{text-align:left;margin-bottom:8px;}
+.proj-header-left .sec-h{text-align:left;font-size:28px;margin-bottom:0;}
+.proj-filters{display:flex;gap:8px;flex-wrap:wrap;}
+.pf{background:transparent;border:1px solid rgba(148,163,184,0.15);color:#475569;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;transition:all 0.2s;}
+.pf.on, .pf:hover{background:rgba(37,99,235,0.12);border-color:rgba(59,130,246,0.3);color:#93c5fd;}
+
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+.pcard{background:#0d1421;border:1px solid rgba(255,255,255,0.06);border-radius:14px;overflow:hidden;transition:border-color 0.2s;}
+.pcard:hover{border-color:rgba(59,130,246,0.2);}
+.pcard-top{padding:22px 22px 0;}
+.pcard-badges{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.pbadge{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:500;}
+.pb-ai{background:rgba(139,92,246,0.12);color:#a78bfa;border:1px solid rgba(139,92,246,0.2);}
+.pb-mh{background:rgba(20,184,166,0.1);color:#5eead4;border:1px solid rgba(20,184,166,0.18);}
+.pb-ed{background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.2);}
+.pb-gt{background:rgba(34,197,94,0.1);color:#86efac;border:1px solid rgba(34,197,94,0.18);}
+.pb-ft{background:rgba(59,130,246,0.1);color:#93c5fd;border:1px solid rgba(59,130,246,0.2);}
+.pb-new{background:rgba(248,113,113,0.1);color:#fca5a5;border:1px solid rgba(248,113,113,0.2);}
+.ptitle{font-size:17px;font-weight:600;color:#e2e8f0;line-height:1.4;margin-bottom:10px;}
+.pdesc{font-size:13px;color:#475569;line-height:1.65;margin-bottom:16px;}
+.pplan{background:rgba(37,99,235,0.06);border:1px solid rgba(59,130,246,0.1);border-radius:8px;padding:12px 14px;margin-bottom:16px;}
+.pplan-label{font-size:10px;letter-spacing:1.5px;color:#1e3a5f;text-transform:uppercase;margin-bottom:6px;}
+.pplan-text{font-size:12px;color:#64748b;line-height:1.6;}
+.pcard-footer{padding:14px 22px;border-top:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:space-between;}
+.pauthor{display:flex;align-items:center;gap:9px;}
+.av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;}
+.av1{background:rgba(139,92,246,0.18);color:#a78bfa;}
+.av2{background:rgba(59,130,246,0.18);color:#93c5fd;}
+.av3{background:rgba(20,184,166,0.18);color:#5eead4;}
+.av4{background:rgba(249,115,22,0.18);color:#fb923c;}
+.av5{background:rgba(34,197,94,0.18);color:#86efac;}
+.av6{background:rgba(248,113,113,0.18);color:#fca5a5;}
+.aname{font-size:13px;color:#94a3b8;}
+.arole{font-size:11px;color:#334155;}
+.plikes{display:flex;align-items:center;gap:5px;color:#334155;font-size:13px;}
+
+/* HOW */
+.how-sec{padding:72px 48px;background:#09111f;}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:48px;}
+.how-step{text-align:center;padding:0 12px;}
+.how-num{width:36px;height:36px;border-radius:50%;background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.2);color:#3b82f6;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.how-title{font-size:15px;font-weight:600;color:#cbd5e1;margin-bottom:8px;}
+.how-text{font-size:13px;color:#475569;line-height:1.6;}
+
+/* CTA */
+.cta-sec{padding:80px 48px;text-align:center;}
+.cta-h{font-size:38px;font-weight:600;color:#f1f5f9;letter-spacing:-0.5px;margin-bottom:14px;}
+.cta-p{font-size:15px;color:#475569;margin-bottom:36px;}
+.cta-btns{display:flex;gap:12px;justify-content:center;}
+.cta-main{background:#2563eb;color:#fff;border:none;padding:14px 32px;border-radius:10px;font-size:15px;cursor:pointer;}
+.cta-main:hover{background:#1d4ed8;}
+.cta-ghost{background:transparent;border:1px solid rgba(148,163,184,0.2);color:#64748b;padding:14px 24px;border-radius:10px;font-size:15px;cursor:pointer;}
+
+/* SUBMIT FORM */
+.form-page{display:none;background:#070b13;min-height:100vh;padding-bottom:60px;}
+.form-page.active{display:block;}
+.landing-page{display:block;}
+.landing-page.hidden{display:none;}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid rgba(255,255,255,0.06);background:#070b13;position:sticky;top:0;z-index:100;}
+.back-btn{display:flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(148,163,184,0.18);color:#64748b;padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;}
+.back-btn:hover{border-color:rgba(148,163,184,0.35);color:#94a3b8;}
+
+.progress-wrap{padding:28px 40px 0;}
+.steps-row{display:flex;align-items:center;margin-bottom:32px;}
+.step-item{display:flex;align-items:center;gap:8px;flex:1;}
+.step-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;}
+.sc-done{background:#1d4ed8;color:#fff;}
+.sc-active{background:#2563eb;color:#fff;box-shadow:0 0 0 3px rgba(37,99,235,0.25);}
+.sc-idle{background:#0d1421;border:1px solid rgba(255,255,255,0.08);color:#334155;}
+.step-label{font-size:12px;}
+.sl-active{color:#93c5fd;}
+.sl-done{color:#3b82f6;}
+.sl-idle{color:#334155;}
+.step-line{flex:1;height:1px;background:rgba(255,255,255,0.06);margin:0 8px;max-width:40px;}
+.step-line-done{background:rgba(37,99,235,0.4);}
+
+.section-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2);color:#fb923c;font-size:12px;padding:5px 12px;border-radius:20px;margin-bottom:24px;}
+
+.form-area{padding:0 40px;}
+.step-block{margin-bottom:32px;}
+.step-block h2{font-size:20px;font-weight:600;color:#f1f5f9;margin-bottom:6px;}
+.step-sub{font-size:14px;color:#475569;margin-bottom:24px;line-height:1.6;}
+
+.field{margin-bottom:20px;}
+.field label{display:block;font-size:13px;color:#64748b;margin-bottom:8px;}
+.field input,.field textarea,.field select{width:100%;background:#0d1421;border:1px solid rgba(255,255,255,0.08);border-radius:8px;color:#e2e8f0;font-family:inherit;font-size:14px;padding:11px 14px;outline:none;transition:border-color 0.2s;}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:rgba(59,130,246,0.4);}
+.field textarea{resize:vertical;min-height:90px;line-height:1.6;}
+.field select option{background:#0d1421;}
+.field-hint{font-size:11px;color:#1e3a5f;margin-top:6px;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.tag{background:#0d1421;border:1px solid rgba(255,255,255,0.08);color:#475569;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;transition:all 0.15s;}
+.tag.sel{background:rgba(249,115,22,0.12);border-color:rgba(249,115,22,0.3);color:#fb923c;}
+.tag:hover{border-color:rgba(255,255,255,0.15);}
+
+.need-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px;}
+.need-card{background:#0d1421;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px;cursor:pointer;text-align:center;transition:all 0.15s;}
+.need-card:hover{border-color:rgba(255,255,255,0.12);}
+.need-card.sel{border-color:rgba(59,130,246,0.35);background:rgba(37,99,235,0.08);}
+.need-icon{font-size:18px;color:#475569;margin-bottom:6px;}
+.need-card.sel .need-icon{color:#3b82f6;}
+.need-name{font-size:12px;color:#475569;}
+.need-card.sel .need-name{color:#93c5fd;}
+
+.preview-card{background:#0d1421;border:1px solid rgba(249,115,22,0.2);border-radius:12px;padding:20px;margin-bottom:24px;}
+.preview-label{font-size:10px;letter-spacing:1.5px;color:#1e3a5f;text-transform:uppercase;margin-bottom:14px;}
+.preview-title{font-size:17px;font-weight:600;color:#e2e8f0;margin-bottom:8px;}
+.preview-desc{font-size:13px;color:#475569;line-height:1.6;margin-bottom:14px;}
+.preview-plan{background:rgba(37,99,235,0.06);border:1px solid rgba(59,130,246,0.1);border-radius:8px;padding:12px;}
+.preview-plan-label{font-size:10px;letter-spacing:1.5px;color:#1e3a5f;text-transform:uppercase;margin-bottom:6px;}
+.preview-plan-text{font-size:12px;color:#64748b;line-height:1.6;}
+.preview-footer{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.ptag{font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.2);}
+
+.nav-btns{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-bottom:40px;}
+.btn-prev{background:transparent;border:1px solid rgba(148,163,184,0.18);color:#64748b;padding:11px 24px;border-radius:9px;font-size:14px;cursor:pointer;}
+.btn-next{background:#2563eb;border:none;color:#fff;padding:11px 28px;border-radius:9px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;}
+.btn-next:hover{background:#1d4ed8;}
+.btn-submit{background:#16a34a;border:none;color:#fff;padding:11px 28px;border-radius:9px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;}
+
+.success-wrap{text-align:center;padding:80px 40px;}
+.success-icon{width:64px;height:64px;border-radius:50%;background:rgba(22,163,74,0.12);border:1px solid rgba(34,197,94,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:26px;color:#86efac;}
+.success-h{font-size:26px;font-weight:600;color:#f1f5f9;margin-bottom:10px;}
+.success-p{font-size:14px;color:#475569;margin-bottom:28px;line-height:1.7;max-width:420px;margin-left:auto;margin-right:auto;}
+.success-actions{display:flex;gap:10px;justify-content:center;}
+
+/* FOOTER */
+.footer{border-top:1px solid rgba(255,255,255,0.04);padding:28px 48px;display:flex;align-items:center;justify-content:space-between;}
+.footer-note{font-size:12px;color:#1e293b;}
+
+@media(max-width:768px){
+  .nav{padding:14px 20px;}
+  .nav-links{display:none;}
+  .hero{padding:60px 20px 40px;}
+  .hero h1{font-size:32px;}
+  .stats-row{gap:24px;padding:24px 20px;flex-wrap:wrap;}
+  .sec{padding:48px 20px;}
+  .how-sec{padding:48px 20px;}
+  .cta-sec{padding:48px 20px;}
+  .sectors{grid-template-columns:1fr;}
+  .proj-header{flex-direction:column;align-items:flex-start;gap:16px;}
+  .proj-grid{grid-template-columns:1fr;}
+  .two-col{grid-template-columns:1fr;}
+  .need-row{grid-template-columns:repeat(2,1fr);}
+  .form-area{padding:0 20px;}
+  .progress-wrap{padding:20px 20px 0;}
+  .topbar{padding:14px 20px;}
+  .footer{padding:20px;flex-direction:column;gap:8px;text-align:center;}
+  .cta-btns{flex-direction:column;align-items:center;}
+  .hero-actions{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div class="landing-page" id="landingPage">
+  <nav class="nav">
+    <div class="logo">Mind<em>leria</em></div>
+    <div class="nav-links">
+      <a href="#sectors">Kəşf et</a>
+      <a href="#sectors">Sahələr</a>
+      <a href="#how">Necə işləyir</a>
+      <a href="#projects">Layihələr</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn-ghost">Daxil ol</button>
+      <button class="btn-blue" onclick="openForm('ai')">Qoşul →</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-pill"><i class="ti ti-sparkles"></i> Gənclərin innovasiya platforması</div>
+    <h1>Fikirlərini <em>dünyaya</em> aç,<br>layihəni birlikdə qur</h1>
+    <p class="hero-sub">5 sahədə layihə ideyalarını bölüş. Mentorlar və investorlar sənin işini görür, dəstəyini göndərir.</p>
+    <div class="hero-actions">
+      <button class="btn-main" onclick="openForm('ai')">Layihəni paylaş →</button>
+      <button class="btn-sec" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">Necə işləyir?</button>
+    </div>
+    <div class="stats-row">
+      <div><div class="stat-n">1,240+</div><div class="stat-l">Aktiv layihə</div></div>
+      <div><div class="stat-n">340+</div><div class="stat-l">Mentor &amp; investor</div></div>
+      <div><div class="stat-n">5</div><div class="stat-l">İnnovasiya sahəsi</div></div>
+      <div><div class="stat-n">28+</div><div class="stat-l">Ölkə</div></div>
+    </div>
+  </div>
+
+  <div class="sec" id="sectors">
+    <div class="sec-label">Sahələr</div>
+    <div class="sec-h">Hansı sahədə fikirləşirsən?</div>
+    <p class="sec-p">Öz sahəni seç, layihə planını bölüş. Hər sahənin öz mentor və investor icması var.</p>
+    <div class="sectors">
+      <div class="sector-card">
+        <div class="sector-icon ic-ai"><i class="ti ti-brain"></i></div>
+        <div class="sector-name">Süni intellekt</div>
+        <div class="sector-desc">Maşın öyrənməsi, NLP, kompüter görmə, generativ AI — insanların həyatını asanlaşdıran həllər.</div>
+        <div class="sector-count"><i class="ti ti-bulb" style="font-size:14px"></i><span>312</span> layihə · <span>84</span> mentor</div>
+        <button class="sector-share-btn" onclick="openForm('ai')"><i class="ti ti-plus" style="font-size:13px"></i> Bu sahədə paylaş</button>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon ic-mh"><i class="ti ti-heart"></i></div>
+        <div class="sector-name">Mental sağlamlıq</div>
+        <div class="sector-desc">Psixoloji dəstək, meditasiya, stress idarəetmə, terapiya texnologiyaları — insanların rifah halı üçün.</div>
+        <div class="sector-count"><i class="ti ti-bulb" style="font-size:14px"></i><span>198</span> layihə · <span>61</span> mentor</div>
+        <button class="sector-share-btn" onclick="openForm('mh')"><i class="ti ti-plus" style="font-size:13px"></i> Bu sahədə paylaş</button>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon ic-ed"><i class="ti ti-school"></i></div>
+        <div class="sector-name">Təhsil texnologiyaları</div>
+        <div class="sector-desc">Gamified öyrənmə, peşə orientasiyası, onlayn kurslar, fərdi tədris — gələcəyin təhsil həlləri.</div>
+        <div class="sector-count"><i class="ti ti-bulb" style="font-size:14px"></i><span>241</span> layihə · <span>72</span> mentor</div>
+        <button class="sector-share-btn" onclick="openForm('ed')"><i class="ti ti-plus" style="font-size:13px"></i> Bu sahədə paylaş</button>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon ic-gt"><i class="ti ti-leaf"></i></div>
+        <div class="sector-name">Yaşıl texnologiya</div>
+        <div class="sector-desc">Ekoloji izləmə, bərpa olunan enerji, tullantı azaltma, davamlı kənd təsərrüfatı — planet üçün həllər.</div>
+        <div class="sector-count"><i class="ti ti-bulb" style="font-size:14px"></i><span>174</span> layihə · <span>49</span> mentor</div>
+        <button class="sector-share-btn" onclick="openForm('gt')"><i class="ti ti-plus" style="font-size:13px"></i> Bu sahədə paylaş</button>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon ic-ft"><i class="ti ti-currency-dollar"></i></div>
+        <div class="sector-name">Maliyyə texnologiyaları</div>
+        <div class="sector-desc">Mikro-investisiya, rəqəmsal ödəniş, kredit skoring, blockchain — maliyyəyə çıxışı demokratikləşdir.</div>
+        <div class="sector-count"><i class="ti ti-bulb" style="font-size:14px"></i><span>315</span> layihə · <span>74</span> mentor</div>
+        <button class="sector-share-btn" onclick="openForm('ft')"><i class="ti ti-plus" style="font-size:13px"></i> Bu sahədə paylaş</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:1px;background:rgba(255,255,255,0.04);margin:0 48px;"></div>
+
+  <div class="sec" id="projects">
+    <div class="proj-header">
+      <div class="proj-header-left">
+        <div class="sec-label">Son layihələr</div>
+        <div class="sec-h">Gənclərin real ideyaları</div>
+      </div>
+      <div class="proj-filters">
+        <button class="pf on" onclick="filterProjects('all',this)">Hamısı</button>
+        <button class="pf" onclick="filterProjects('ai',this)">AI</button>
+        <button class="pf" onclick="filterProjects('ft',this)">FinTech</button>
+        <button class="pf" onclick="filterProjects('ed',this)">EdTech</button>
+        <button class="pf" onclick="filterProjects('mh',this)">Mental</button>
+        <button class="pf" onclick="filterProjects('gt',this)">GreenTech</button>
+      </div>
+    </div>
+    <div class="proj-grid" id="projGrid">
+      <div class="pcard" data-cat="ai">
+        <div class="pcard-top">
+          <div class="pcard-badges"><span class="pbadge pb-ai">Süni intellekt</span><span class="pbadge pb-new">Yeni</span></div>
+          <div class="ptitle">YapAI — Azərbaycan dilini anlayan tədris köməkçisi</div>
+          <div class="pdesc">Şagirdlər öz ana dilində suallarını soruşur, GPT əsaslı sistem fərdi izahat verir, mövzu üzrə suallar yaradır. Hazırda 3 pilot məktəbdə sınaq mərhələsindədir.</div>
+          <div class="pplan"><div class="pplan-label">Layihə planı</div><div class="pplan-text">Faza 1: MVP prototip (3 ay) → Faza 2: 10 məktəbdə pilot (6 ay) → Faza 3: mobil app &amp; genişlənmə. Tələb: texniki ko-founder + ilkin maliyyələşmə.</div></div>
+        </div>
+        <div class="pcard-footer">
+          <div class="pauthor"><div class="av av1">ER</div><div><div class="aname">Elçin Rəsulov</div><div class="arole">AI developer · Bakı</div></div></div>
+          <div class="plikes"><i class="ti ti-heart"></i> 84</div>
+        </div>
+      </div>
+      <div class="pcard" data-cat="ft">
+        <div class="pcard-top">
+          <div class="pcard-badges"><span class="pbadge pb-ft">FinTech</span></div>
+          <div class="ptitle">PocketGrow — tələbələr üçün mikro-investisiya</div>
+          <div class="pdesc">Aylıq 10 AZN ilə başlayan, risk profilinə görə avtomatik portfel quran mobil tətbiq. İstifadəçi heç bir maliyyə biliyi olmadan investisiya edə bilir.</div>
+          <div class="pplan"><div class="pplan-label">Layihə planı</div><div class="pplan-text">Lisenziya alınması (MBNK ilə ortaqlıq görüşmələri başladı) → Beta: 500 istifadəçi → Tam buraxılış 2025 Q3. Axtarılan: FinTech mentor + Seed investor.</div></div>
+        </div>
+        <div class="pcard-footer">
+          <div class="pauthor"><div class="av av2">TH</div><div><div class="aname">Tural Həsənov</div><div class="arole">Maliyyə texnologiyaları</div></div></div>
+          <div class="plikes"><i class="ti ti-heart"></i> 103</div>
+        </div>
+      </div>
+      <div class="pcard" data-cat="mh">
+        <div class="pcard-top">
+          <div class="pcard-badges"><span class="pbadge pb-mh">Mental sağlamlıq</span></div>
+          <div class="ptitle">MindBridge — gənclər üçün anonim psixoloji dəstək</div>
+          <div class="pdesc">Gənclər anonim olaraq hissiyyatlarını paylaşır, sertifikatlı psixoloqlar 24 saat ərzində cavab verir. Böhran anlarında avtomatik resurs yönləndirmə sistemi mövcuddur.</div>
+          <div class="pplan"><div class="pplan-label">Layihə planı</div><div class="pplan-text">10 psixoloqla pilot müqavilə imzalandı → Platform hazırlığı 70% → Tələb: UX designer + NGO maliyyəsi. Hədəf: 6 ayda 2000 aktiv istifadəçi.</div></div>
+        </div>
+        <div class="pcard-footer">
+          <div class="pauthor"><div class="av av3">NK</div><div><div class="aname">Nigar Kərimova</div><div class="arole">Psixologiya tələbəsi</div></div></div>
+          <div class="plikes"><i class="ti ti-heart"></i> 61</div>
+        </div>
+      </div>
+      <div class="pcard" data-cat="gt">
+        <div class="pcard-top">
+          <div class="pcard-badges"><span class="pbadge pb-gt">Yaşıl texnologiya</span><span class="pbadge pb-new">Yeni</span></div>
+          <div class="ptitle">EcoMap AZ — ekoloji problem xəritəsi</div>
+          <div class="pdesc">Vətəndaşlar tullantı, çirklənmə məntəqələrini bildirən real-vaxt xəritə platforması. Bələdiyyə ilə inteqrasiya üçün API hazırlanır. İlk 3 ayda 400+ problem qeyd edildi.</div>
+          <div class="pplan"><div class="pplan-label">Layihə planı</div><div class="pplan-text">Bakı Bələdiyyəsi ilə danışıqlar davam edir → Mobil app (Android/iOS) → Gamification sistemi: ən aktiv istifadəçilər mükafatlandırılır.</div></div>
+        </div>
+        <div class="pcard-footer">
+          <div class="pauthor"><div class="av av5">LM</div><div><div class="aname">Lalə Məmmədova</div><div class="arole">Ətraf mühit mühəndisi</div></div></div>
+          <div class="plikes"><i class="ti ti-heart"></i> 47</div>
+        </div>
+      </div>
+      <div class="pcard" data-cat="ed">
+        <div class="pcard-top">
+          <div class="pcard-badges"><span class="pbadge pb-ed">Təhsil texnologiyaları</span></div>
+          <div class="ptitle">SkillPath — gamified karyera orientasiyası</div>
+          <div class="pdesc">Orta məktəb şagirdləri testlər, simulyasiyalar və mini-oyunlar vasitəsilə öz güclü tərəflərini kəşf edir, karyera yollarını görür. Valideyn paneli daxildir.</div>
+          <div class="pplan"><div class="pplan-label">Layihə planı</div><div class="pplan-text">2 məktəbdə pilot tamamlandı, nəticə: şagirdlərin 78%-i karyera seçimini dəqiqləşdirdi → Nazirlik təqdimatı planlanır → Axtarılan: EdTech investor.</div></div>
+        </div>
+        <div class="pcard-footer">
+          <div class="pauthor"><div class="av av4">RA</div><div><div class="aname">Rəşad Ağayev</div><div class="arole">UX dizayner</div></div></div>
+          <div class="plikes"><i class="ti ti-heart"></i> 78</div>
+        </div>
+      </div>
+      <div class="pcard" data-cat="ai">
+        <div class="pcard-top">
+          <div class="pcard-badges"><span class="pbadge pb-ai">Süni intellekt</span></div>
+          <div class="ptitle">MedAssist AZ — kənd sakinləri üçün tibbi köməkçi</div>
+          <div class="pdesc">Sadə dildə simptom izah etmək üçün AI həll. İstifadəçi öz dilini seçir (Azərbaycan/Rus), ən yaxın həkimi tapır, növbə alır. Oflayn rejim planlaşdırılır.</div>
+          <div class="pplan"><div class="pplan-label">Layihə planı</div><div class="pplan-text">Tibb Universiteti ilə məlumat bazası razılaşması → WhatsApp botu hazır → Mobil app inkişaf mərhələsindədir. Axtarılan: Tibb sahəsindən mentor + texniki partner.</div></div>
+        </div>
+        <div class="pcard-footer">
+          <div class="pauthor"><div class="av av6">GI</div><div><div class="aname">Günel İsmayılova</div><div class="arole">Tibb tələbəsi · Bakı</div></div></div>
+          <div class="plikes"><i class="ti ti-heart"></i> 55</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-sec" id="how">
+    <div class="sec-label" style="text-align:center">Necə işləyir</div>
+    <div class="sec-h">3 addımda başla</div>
+    <div class="how-grid">
+      <div class="how-step"><div class="how-num">1</div><div class="how-title">Sahəni seç</div><div class="how-text">AI, Mental Health, EdTech, GreenTech və ya FinTech — sənin fikirlərinin ən uyğun olduğu sahəni tap.</div></div>
+      <div class="how-step"><div class="how-num">2</div><div class="how-title">Layihəni paylaş</div><div class="how-text">Problem, həll yolu, hədəf auditoriya və layihə planını sadə formda doldur. 10 dəqiqə kifayət edir.</div></div>
+      <div class="how-step"><div class="how-num">3</div><div class="how-title">Mentor &amp; investor tap</div><div class="how-text">Sahə üzrə mentorlar layihəni görür, birbaşa əlaqə qurur. İnvestorlar maraqlı layihələrə müraciət edir.</div></div>
+      <div class="how-step"><div class="how-num">4</div><div class="how-title">İcmaya qoşul</div><div class="how-text">Digər ideyaçıların layihəsini izlə, təcrübə bölüş, komanda qur — hamısı bir platformada.</div></div>
+    </div>
+  </div>
+
+  <div class="cta-sec">
+    <div class="cta-h">Fikirlərini artıq gizlətmə</div>
+    <p class="cta-p">Mindleria-da hər gün yeni layihələr paylaşılır, hər gün yeni əlaqələr qurulur.</p>
+    <div class="cta-btns">
+      <button class="cta-main" onclick="openForm('ed')">Pulsuz qeydiyyat →</button>
+      <button class="cta-ghost" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Layihələrə bax</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="logo">Mind<em>leria</em></div>
+    <div class="footer-note">© 2025 Mindleria · Bakı, Azərbaycan</div>
+  </div>
+</div>
+
+<!-- SUBMIT FORM PAGE -->
+<div class="form-page" id="formPage">
+  <div class="topbar">
+    <div class="logo">Mind<em>leria</em></div>
+    <button class="back-btn" onclick="closePage()"><i class="ti ti-arrow-left"></i> Geri qayıt</button>
+  </div>
+  <div class="progress-wrap">
+    <div class="steps-row" id="stepsRow"></div>
+    <div class="section-pill" id="sectorPill"></div>
+    <div class="form-area" id="formArea"></div>
+  </div>
+</div>
+
+<script>
+const SECTORS = {
+  ai:{name:'Süni intellekt',icon:'ti-brain',cls:'ic-ai'},
+  mh:{name:'Mental sağlamlıq',icon:'ti-heart',cls:'ic-mh'},
+  ed:{name:'Təhsil texnologiyaları',icon:'ti-school',cls:'ic-ed'},
+  gt:{name:'Yaşıl texnologiya',icon:'ti-leaf',cls:'ic-gt'},
+  ft:{name:'Maliyyə texnologiyaları',icon:'ti-currency-dollar',cls:'ic-ft'}
+};
+const STEPS=[{label:'Əsas məlumat'},{label:'Problem & həll'},{label:'Layihə planı'},{label:'Önizləmə'}];
+const TAGS=['Gamification','Mobil app','AI əsaslı','Oflayn dəstək','Valideyn paneli','Orta məktəb','Ali təhsil','Peşə orientasiyası','Dil öyrənmə','STEM'];
+const NEEDS=[{id:'mentor',icon:'ti-user',label:'Mentor'},{id:'investor',icon:'ti-coin',label:'İnvestor'},{id:'team',icon:'ti-users',label:'Komanda'},{id:'pilot',icon:'ti-school',label:'Pilot məktəb'},{id:'tech',icon:'ti-code',label:'Texniki partner'},{id:'ngo',icon:'ti-building',label:'NGO / Qrant'}];
+
+let cur=0, activeSector='ed';
+const data={title:'',subtitle:'',audience:'',city:'',problem:'',solution:'',tags:[],phases:['','',''],needs:[],name:'',role:'',contact:''};
+
+function openForm(sector){
+  activeSector = sector||'ed';
+  cur=0;
+  data.title=data.subtitle=data.audience=data.city=data.problem=data.solution=data.name=data.role=data.contact='';
+  data.tags=[];data.phases=['','',''];data.needs=[];
+  document.getElementById('landingPage').classList.add('hidden');
+  document.getElementById('formPage').classList.add('active');
+  const s=SECTORS[activeSector]||SECTORS.ed;
+  document.getElementById('sectorPill').innerHTML=`<i class="ti ${s.icon}"></i> ${s.name}`;
+  renderSteps();renderStep();
+  window.scrollTo(0,0);
+}
+
+function closePage(){
+  document.getElementById('formPage').classList.remove('active');
+  document.getElementById('landingPage').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function filterProjects(cat, btn){
+  document.querySelectorAll('.pf').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.pcard').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+
+function renderSteps(){
+  const row=document.getElementById('stepsRow');
+  row.innerHTML=STEPS.map((s,i)=>{
+    const sc=i<cur?'sc-done':i===cur?'sc-active':'sc-idle';
+    const sl=i<cur?'sl-done':i===cur?'sl-active':'sl-idle';
+    const icon=i<cur?'<i class="ti ti-check" style="font-size:13px"></i>':(i+1);
+    const line=i<STEPS.length-1?`<div class="step-line ${i<cur?'step-line-done':''}"></div>`:'';
+    return `<div class="step-item"><div class="step-circle ${sc}">${icon}</div><span class="step-label ${sl}">${s.label}</span></div>${line}`;
+  }).join('');
+}
+
+function renderStep(){
+  const area=document.getElementById('formArea');
+  if(cur===0) area.innerHTML=`
+    <div class="step-block">
+      <h2>Layihən haqqında</h2>
+      <p class="step-sub">Layihəni bir cümlə ilə ifadə et. Mentor ilk baxışda nə etdiyini anlasın.</p>
+      <div class="field"><label>Layihənin adı <span style="color:#ef4444">*</span></label><input id="f_title" placeholder="məs. SkillPath — gamified karyera orientasiyası" value="${data.title}"></div>
+      <div class="field"><label>Qısa izahat</label><input id="f_subtitle" placeholder="məs. Orta məktəb şagirdləri oyunlar vasitəsilə karyera yollarını kəşf edir" value="${data.subtitle}"></div>
+      <div class="two-col">
+        <div class="field"><label>Hədəf auditoriya</label><input id="f_audience" placeholder="məs. 13-17 yaş şagirdlər" value="${data.audience}"></div>
+        <div class="field"><label>Şəhər / Region</label><input id="f_city" placeholder="məs. Bakı, Gəncə" value="${data.city}"></div>
+      </div>
+      <div class="field"><label>Layihə xüsusiyyətləri</label><div class="tag-row" id="tagRow">${TAGS.map(t=>`<span class="tag ${data.tags.includes(t)?'sel':''}" onclick="toggleTag('${t}')">${t}</span>`).join('')}</div></div>
+    </div>
+    <div class="step-block">
+      <h2>Sən kimsən?</h2>
+      <div class="two-col">
+        <div class="field"><label>Ad Soyad</label><input id="f_name" placeholder="Ad Soyad" value="${data.name}"></div>
+        <div class="field"><label>Sahə / İxtisas</label><input id="f_role" placeholder="məs. Tələbə, developer, müəllim" value="${data.role}"></div>
+      </div>
+      <div class="field"><label>Əlaqə (email və ya LinkedIn)</label><input id="f_contact" placeholder="email@example.com" value="${data.contact}"><div class="field-hint">Mentorlar və investorlar sənə bu ünvandan yazacaq</div></div>
+    </div>`;
+
+  if(cur===1) area.innerHTML=`
+    <div class="step-block">
+      <h2>Problem nədir?</h2>
+      <p class="step-sub">Həll etmək istədiyin əsl problemi izah et. Nə üçün bu vacibdir?</p>
+      <div class="field"><label>Problem <span style="color:#ef4444">*</span></label><textarea id="f_problem" placeholder="məs. Azərbaycanda orta məktəb şagirdlərinin 80%-i hansı ixtisası seçəcəyini bilmir...">${data.problem}</textarea></div>
+      <div class="field"><label>Həll yolu <span style="color:#ef4444">*</span></label><textarea id="f_solution" placeholder="məs. Şagirdlər 20 dəqiqəlik interaktiv simulyasiyalar keçir, güclü tərəflərini kəşf edir...">${data.solution}</textarea></div>
+      <div class="field"><label>Nə lazımdır?</label><div class="need-row">${NEEDS.map(n=>`<div class="need-card ${data.needs.includes(n.id)?'sel':''}" onclick="toggleNeed('${n.id}')"><div class="need-icon"><i class="ti ${n.icon}"></i></div><div class="need-name">${n.label}</div></div>`).join('')}</div></div>
+    </div>`;
+
+  if(cur===2) area.innerHTML=`
+    <div class="step-block">
+      <h2>Layihə planı</h2>
+      <p class="step-sub">Hazırda haradasınız? Hara getmək istəyirsiniz? Şəffaf olsun — mentorlar bunu çox sevir.</p>
+      <div class="field"><label>İndiki vəziyyət — əlinizdə nə var?</label><textarea id="f_phase0" placeholder="məs. Prototip hazırdır, 2 məktəbdə pilot tamamlandı..." style="min-height:70px">${data.phases[0]}</textarea></div>
+      <div class="field"><label>Növbəti addım (3-6 ay)</label><textarea id="f_phase1" placeholder="məs. Nazirlik ilə görüş, 10 məktəbə genişlənmə..." style="min-height:70px">${data.phases[1]}</textarea></div>
+      <div class="field"><label>Uzunmüddətli hədəf (1 il+)</label><textarea id="f_phase2" placeholder="məs. Bütün Azərbaycan üzrə 500 məktəb, SaaS model..." style="min-height:70px">${data.phases[2]}</textarea></div>
+    </div>`;
+
+  if(cur===3){
+    const needLabels=data.needs.map(id=>NEEDS.find(n=>n.id===id)?.label).filter(Boolean);
+    const planParts=[];
+    if(data.phases[0]) planParts.push('İndi: '+data.phases[0]);
+    if(data.phases[1]) planParts.push('3-6 ay: '+data.phases[1]);
+    if(data.phases[2]) planParts.push('1 il+: '+data.phases[2]);
+    const s=SECTORS[activeSector]||SECTORS.ed;
+    area.innerHTML=`
+      <div class="step-block">
+        <h2>Önizləmə</h2>
+        <p class="step-sub">Layihən belə görünəcək. Hər şey düzdürsə göndər.</p>
+        <div class="preview-card">
+          <div class="preview-label">${s.name}</div>
+          <div class="preview-title">${data.title||'Layihə adı'}</div>
+          <div class="preview-desc">${data.solution||data.subtitle||'Həll izahatı burada görünəcək...'}</div>
+          ${planParts.length?`<div class="preview-plan"><div class="preview-plan-label">Layihə planı</div><div class="preview-plan-text">${planParts.join(' → ')}</div></div>`:''}
+          <div class="preview-footer">
+            <span class="ptag">${s.name}</span>
+            ${data.tags.slice(0,3).map(t=>`<span class="ptag">${t}</span>`).join('')}
+            ${needLabels.length?`<span class="ptag" style="background:rgba(37,99,235,0.1);color:#93c5fd;border-color:rgba(59,130,246,0.2)">${needLabels.join(' · ')} axtarır</span>`:''}
+          </div>
+        </div>
+        ${data.name?`<div style="font-size:13px;color:#475569;margin-bottom:20px;">Paylaşan: <span style="color:#94a3b8">${data.name}</span>${data.role?' · '+data.role:''}</div>`:''}
+      </div>`;
+  }
+
+  const nav=document.createElement('div');
+  nav.className='nav-btns';
+  nav.innerHTML=`
+    ${cur>0?`<button class="btn-prev" onclick="go(-1)"><i class="ti ti-arrow-left"></i> Geri</button>`:`<div></div>`}
+    ${cur<3
+      ?`<button class="btn-next" onclick="go(1)">Növbəti <i class="ti ti-arrow-right"></i></button>`
+      :`<button class="btn-submit" onclick="submitForm()"><i class="ti ti-send"></i> Layihəni paylaş</button>`
+    }`;
+  area.appendChild(nav);
+  window.scrollTo(0,0);
+}
+
+function saveStep(){
+  if(cur===0){data.title=document.getElementById('f_title')?.value||'';data.subtitle=document.getElementById('f_subtitle')?.value||'';data.audience=document.getElementById('f_audience')?.value||'';data.city=document.getElementById('f_city')?.value||'';data.name=document.getElementById('f_name')?.value||'';data.role=document.getElementById('f_role')?.value||'';data.contact=document.getElementById('f_contact')?.value||'';}
+  if(cur===1){data.problem=document.getElementById('f_problem')?.value||'';data.solution=document.getElementById('f_solution')?.value||'';}
+  if(cur===2){data.phases[0]=document.getElementById('f_phase0')?.value||'';data.phases[1]=document.getElementById('f_phase1')?.value||'';data.phases[2]=document.getElementById('f_phase2')?.value||'';}
+}
+
+function go(dir){saveStep();cur=Math.max(0,Math.min(3,cur+dir));renderSteps();renderStep();}
+
+function toggleTag(t){
+  saveStep();
+  const i=data.tags.indexOf(t);
+  if(i===-1)data.tags.push(t);else data.tags.splice(i,1);
+  document.querySelectorAll('#tagRow .tag').forEach(el=>el.classList.toggle('sel',data.tags.includes(el.textContent)));
+}
+
+function toggleNeed(id){
+  const i=data.needs.indexOf(id);
+  if(i===-1)data.needs.push(id);else data.needs.splice(i,1);
+  document.querySelectorAll('.need-card').forEach(el=>{
+    const nid=el.getAttribute('onclick').match(/'(\w+)'/)?.[1];
+    el.classList.toggle('sel',data.needs.includes(nid));
+  });
+}
+
+function submitForm(){
+  saveStep();
+  document.getElementById('stepsRow').innerHTML='';
+  document.getElementById('sectorPill').style.display='none';
+  document.getElementById('formArea').innerHTML=`
+    <div class="success-wrap">
+      <div class="success-icon"><i class="ti ti-check"></i></div>
+      <div class="success-h">Layihən göndərildi!</div>
+      <p class="success-p">Mindleria icmasına uğurla qatıldın. Sahə üzrə mentorlar tezliklə layihəni görəcək və əlaqə məlumatlarına müraciət edəcəklər.</p>
+      <div class="success-actions">
+        <button class="btn-next" onclick="closePage()">Ana səhifəyə qayıt</button>
+        <button class="btn-prev" onclick="openForm(activeSector)">Yeni layihə paylaş</button>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>
